@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Signing passwords come from android/key.properties (not committed).
+val keystoreProperties = Properties().apply {
+    val propsFile = rootProject.file("key.properties")
+    if (propsFile.exists()) propsFile.inputStream().use { load(it) }
 }
 
 android {
@@ -32,9 +40,9 @@ android {
     signingConfigs {
         create("release") {
             storeFile = file("blackbox-release-key.jks")
-            storePassword = "BlackBoxTHC618"
+            storePassword = keystoreProperties.getProperty("storePassword")
             keyAlias = "blackbox"
-            keyPassword = "BlackBoxTHC618"
+            keyPassword = keystoreProperties.getProperty("keyPassword")
         }
     }
 

@@ -62,3 +62,11 @@ windows/flutter/ephemeral/
 # Gradle
 .gradle/
 android/.gradle/
+
+# Secrets and local data
+dart_defines.json
+android/key.properties
+*.jks
+*.keystore
+iMask-WireGuard-Oracle.conf
+assets/imask_oracle.conf

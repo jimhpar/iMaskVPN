@@ -53,44 +53,53 @@ class VpnService extends ChangeNotifier {
     return '$hours:$minutes:$seconds';
   }
 
+  // WireGuard keys are supplied at build time, never committed:
+  // flutter build <target> --dart-define-from-file=dart_defines.json
+  static const String _windowsPrivateKey = String.fromEnvironment('WG_WINDOWS_PRIVATE_KEY');
+  static const String _windowsPresharedKey = String.fromEnvironment('WG_WINDOWS_PRESHARED_KEY');
+  static const String _androidPrivateKey = String.fromEnvironment('WG_ANDROID_PRIVATE_KEY');
+  static const String _androidPresharedKey = String.fromEnvironment('WG_ANDROID_PRESHARED_KEY');
+  static const String _iosPrivateKey = String.fromEnvironment('WG_IOS_PRIVATE_KEY');
+  static const String _iosPresharedKey = String.fromEnvironment('WG_IOS_PRESHARED_KEY');
+
   /// Windows Dedicated WireGuard Config (imask-user-1 -> 10.8.0.2)
   static const String _windowsWireGuardConfig = '''[Interface]
-PrivateKey = eGmkc3iuK+onXSSqZjMJQ3e58lLyO69DD4qPTgc1ykM=
+PrivateKey = $_windowsPrivateKey
 Address = 10.8.0.2/24
 DNS = 1.1.1.1
 MTU = 1420
 
 [Peer]
 PublicKey = E0qU/cE/8tOdyVgpZ/53ga3G3mpO1tNiTLOmd1byt18=
-PresharedKey = Pne3WxlOPzrB3qaDZ5MI+kqkUKqWepl9RxfGeEac7JE=
+PresharedKey = $_windowsPresharedKey
 AllowedIPs = 0.0.0.0/0,::/0
 PersistentKeepalive = 25
 Endpoint = 129.225.114.149:51820''';
 
   /// Android Dedicated WireGuard Config (imask-android -> 10.8.0.4)
   static const String _androidWireGuardConfig = '''[Interface]
-PrivateKey = +HKCgICsjn/xHhw94Ye2E7QJzhPFD20XeBAE0Z3I+l0=
+PrivateKey = $_androidPrivateKey
 Address = 10.8.0.4/24
 DNS = 1.1.1.1
 MTU = 1420
 
 [Peer]
 PublicKey = E0qU/cE/8tOdyVgpZ/53ga3G3mpO1tNiTLOmd1byt18=
-PresharedKey = to60IvZ6o/qEEKRnfSK/niViF9ovno5FxDStyTZoZY0=
+PresharedKey = $_androidPresharedKey
 AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 Endpoint = 129.225.114.149:51820''';
 
   /// iOS Dedicated WireGuard Config (iphone17 -> 10.8.0.3)
   static const String _iosWireGuardConfig = '''[Interface]
-PrivateKey = gFQeQSjrvjuHU+y94rv+1iPxZzVv7nP46AhuX16wvnQ=
+PrivateKey = $_iosPrivateKey
 Address = 10.8.0.3/24
 DNS = 1.1.1.1
 MTU = 1280
 
 [Peer]
 PublicKey = E0qU/cE/8tOdyVgpZ/53ga3G3mpO1tNiTLOmd1byt18=
-PresharedKey = J64Ai1d+AO2U3lrbdc15NcBBIPP0GBJiVk9OlPkVItQ=
+PresharedKey = $_iosPresharedKey
 AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 Endpoint = 129.225.114.149:51820''';
